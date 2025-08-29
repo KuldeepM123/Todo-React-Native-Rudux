@@ -62,13 +62,10 @@ const TodoList = () => {
             <Text style={styles.taskText}>{item.text}</Text>
             <View style={styles.buttonContainer}>
               <TouchableOpacity
-                style={styles.editButton}
-                onPress={() => {
-                  setTask(item.text);
-                  setEditId(item.id);
-                }}
+                onPress={() => handleEdit(item)}
+                style={{ marginRight: 10 }}
               >
-                <Text style={styles.editButtonText}>Edit</Text>
+                <Text style={{ color: 'blue' }}>Edit</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.deleteButton}

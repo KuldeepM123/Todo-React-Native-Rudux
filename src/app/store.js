@@ -1,8 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
-import todSlice from './TodoSlice';
-
+import todoReducer from '../slices/TodoSlice';
+import MockiReducer from '../slices/MockiSlice';
+import { todoApi } from '../services/todoApi';
 export default store = configureStore({
   reducer: {
-    todo: todSlice,
+    todo: todoReducer,
+    mocki: MockiReducer,
+    [todoApi.reducerPath]: todoApi.reducer,
   },
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware().concat(todoApi.middleware),
 });
